@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luontopolku</title>
+    <link rel="stylesheet" href="../Tyylit/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🌿 Luontopolku</div>
+
+    <div class="header-right">
+
+        <details class="menu">
+            <summary>⋮</summary>
+
+            <div class="dropdown">
+                <a href="koostesivu.html">🏆 Saavutukset</a>
+                <a href="tekijat.html">👥 Tekijät</a>
+            </div>
+
+        </details>
+
+    </div>
+</header>
+<main>
+
+    <h1>Tervetuloa Luontopolulle!</h1>
+
+    <p class="intro">
+        Pelaa, opi ja tutki Suomen luontoa.<br>
+        Valitse aihe ja aloita seikkailu.
+    </p>
+
+    <section class="card-container">
+
+        <article class="card animals">
+            <img src="../Kuvat/Etusivukuvat/kettu.jpg" alt="Eläimet">
+            <div class="card-content">
+                <h2>Eläimet</h2>
+                <p>Tutki Suomen eläimiä</p>
+                <a href="animals.html" class="arrow">→</a>
+            </div>
+        </article>
+
+        <article class="card trees">
+            <img src="../Kuvat/Etusivukuvat/Puut.jpg" alt="Puut">
+            <div class="card-content">
+                <h2>Puut</h2>
+                <p>Tutki Suomen puulajeja</p>
+                <a href="tree.html" class="arrow">→</a>
+            </div>
+        </article>
+
+        <article class="card plants">
+            <img src="../Kuvat/Etusivukuvat/Marjat.png" alt="Marjat">
+            <div class="card-content">
+                <h2>Marjat</h2>
+                <p>Tutustu Suomen marjoihin</p>
+                <a href="berry.html" class="arrow">→</a>
+            </div>
+        </article>
+
+        <article class="card mushrooms">
+            <img src="../Kuvat/Etusivukuvat/Sienet.jpg" alt="Sienet">
+            <div class="card-content">
+                <h2>Sienet</h2>
+                <p>Tutustu Suomen sienilajeihin</p>
+                <a href="mushroom.html" class="arrow">→</a>
+            </div>
+        </article>
+
+               <article class="card fish">
+            <img src="../Kuvat/Etusivukuvat/kala.jpg" alt="Kalat">
+            <div class="card-content">
+                <h2>Kalat</h2>
+                <p>Tutustu Suomen kalalajeihin</p>
+                <a href="fish.html" class="arrow">→</a>
+            </div>
+        </article>
+
+    </section>
+<section class="daily-task">
+
+    <h2>🌟 Päivän luontotehtävä!</h2>
+
+    <p id="question" class="question"></p>
+
+    <div class="task-content">
+
+        <img id="taskImage" src="" alt="" class="task-image">
+
+        <div class="answers" id="answers"></div>
+
+    </div>
+
+    <p id="result" class="result"></p>
+
+</section>
+</main>
+<script>
+
+const questions = [
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/Elaimet/orava.jpg",
+    answers: ["Orava", "Kettu", "Hirvi"],
+    correct: "Orava"
+},
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/Elaimet/kettu2.jpg",
+    answers: ["Jänis", "Kettu", "Susi"],
+    correct: "Kettu"
+},
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/Elaimet/hirvi.jpg",
+    answers: ["Poro", "Hirvi", "Karhu"],
+    correct: "Hirvi"
+},
+
+{
+    question: "Mikä lintu on kuvassa?",
+    image: "../Kuvat/Elaimet/Pöllö.jpg",
+    answers: ["Varis", "Pöllö", "Lokki"],
+    correct: "Pöllö"
+},
+
+{
+    question: "Mikä eläin on kuvassa?",
+    image: "../Kuvat/Elaimet/karhu.jpg",
+    answers: ["Karhu", "Susi", "Ilves"],
+    correct: "Karhu"
+}
+
+];
+
+/* Päivän numero */
+const today = new Date();
+
+/* Vaihtuu joka päivä */
+const index =
+(today.getFullYear() * 1000 + today.getMonth() * 50 + today.getDate())
+% questions.length;
+
+const currentQuestion = questions[index];
+
+document.getElementById("question").textContent =
+currentQuestion.question;
+
+document.getElementById("taskImage").src =
+currentQuestion.image;
+
+const answersContainer =
+document.getElementById("answers");
+
+currentQuestion.answers.forEach(answer => {
+
+const button = document.createElement("button");
+
+button.textContent = answer;
+
+button.addEventListener("click", () => {
+
+const result =
+document.getElementById("result");
+
+if(answer === currentQuestion.correct){
+
+result.textContent = "✅ Oikein!";
+result.className = "result correct";
+
+} else {
+
+result.textContent =
+    "❌ Väärin! Oikea vastaus on: "
+    + currentQuestion.correct;
+
+    result.className = "result wrong";
+
+}
+
+});
+
+    answersContainer.appendChild(button);
+
+});
+
+</script>
+</body>
+</html>
