@@ -1,0 +1,149 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f3ed;
+    color:#111;
+}
+
+/* Header */
+
+header{
+    background:#5b7430;
+    height:64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 25px;
+}
+
+.logo{
+    color:white;
+    font-size:22px;
+}
+
+.takaisin-btn{
+    text-decoration:none;
+    color:white;
+    border:2px solid white;
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.2s;
+}
+
+.takaisin-btn:hover{
+    background:white;
+    color:#5b7430;
+}
+
+/* Otsikko */
+
+.title{
+    text-align:center;
+    margin-top:40px;
+    color:#5b7430;
+    font-size:2.2rem;
+}
+
+/* Pelikohtaiset pisteet */
+
+.score-container{
+    max-width:1100px;
+    margin:40px auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.info-box{
+    width:220px;
+    background:#d9e3cf;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+    transition:all 0.2s ease;
+}
+
+.info-box:hover{
+    transform:translateY(-4px);
+}
+
+.info-box h3{
+    margin:10px 0;
+    font-size:1.1rem;
+}
+
+.info-box span{
+    display:block;
+    margin-top:12px;
+    font-size:2.5rem;
+    font-weight:bold;
+    color:#5b7430;
+}
+
+/* Yhteispisteet */
+
+.total-container{
+    display:flex;
+    justify-content:center;
+    margin:50px 0 80px;
+}
+
+.total-box{
+    width:500px;
+    background:linear-gradient(
+        135deg,
+        #eadcc9,
+        #f5e8d5
+    );
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.total-box h2{
+    color:#5b7430;
+    font-size:2rem;
+}
+
+.total-box span{
+    display:block;
+    font-size:4rem;
+    font-weight:bold;
+    color:#5b7430;
+    margin:20px 0;
+}
+
+.achievement{
+    color:#555;
+    font-size:1.1rem;
+}
+
+/* Mobiili */
+
+@media (max-width:768px){
+
+    .score-container{
+        padding:0 15px;
+    }
+
+    .info-box{
+        width:100%;
+        max-width:320px;
+    }
+
+    .total-box{
+        width:90%;
+    }
+
+    .total-box span{
+        font-size:3rem;
+    }
+}
